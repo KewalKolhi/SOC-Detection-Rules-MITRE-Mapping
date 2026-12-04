@@ -40,23 +40,21 @@
 - Multiple source IP addresses alone do not confirm a distributed brute-force attack.
 - Alerts should be investigated before confirming an incident.
 
-## Detection Rule Testing Results
+## DR-001 Testing and Validation Results
 
+### Baseline Dataset Test
+- Dataset: 500 original synthetic access log entries.
+- Result: 0 alerts.
+- Reason: No source IP generated more than 5 failed login attempts within a 1-minute window.
+- Assessment: Expected result because the baseline dataset did not contain the required login-failure burst.
 
-The three detection rules were evaluated against 500 synthetic log entries.
+### Injected Test Dataset
+- Dataset: Separate `attack_logs.txt` containing 500 original entries plus 6 additional synthetic test entries.
+- Test IP: `198.51.100.99`
+- Failed attempts: 6 (HTTP 401 and 403).
+- Time window: 50 seconds.
+- Result: The detection condition was manually validated.
+- Assessment: True positive test scenario. The six entries satisfy the DR-001 threshold.
 
-| Rule ID | Verified Test Result |
-|---|---|
-| DR-001 | 0 alerts triggered |
-| DR-002 | Trigger condition met in multiple overlapping 10-minute windows |
-| DR-003 | 13 matching HTTP 200 events from 7 unique source IPs |
-
-### Testing Notes
-
-- All 500 log entries were successfully parsed.
-- DR-001 did not meet its configured threshold.
-- DR-002 detected distributed failed-login activity meeting the configured conditions.
-- DR-003 identified 13 matching HTTP 200 events involving 7 unique source IPs.
-- HTTP 200 responses do not independently confirm successful authentication.
-- Multiple overlapping detection windows should not be counted as separate incidents.
-- All results are based on synthetic sample logs and require further investigation.
+### Validation Limitation
+The detection condition was manually verified using PowerShell. No automated Python detection alert was generated because a separate detection script has not yet been implemented. This validates the rule logic against the test data, not an automated detection pipeline.

@@ -21,13 +21,31 @@
 - **Technique:** Brute Force
 - **Explanation:** Detects failed login activity involving multiple source IP addresses within a short period. This may indicate distributed brute-force activity and requires investigation.
 - **Business Impact:** Helps the law firm's security team identify suspicious login activity involving multiple sources.
+### DR-002 Testing and Validation Results
+
+#### Baseline Dataset Test
+- Dataset: Original `access_logs.txt` containing 500 synthetic log entries.
+- Result: 31 failed attempts from 10 unique IP addresses within a 10-minute window.
+- Outcome: The DR-002 threshold was met in the baseline dataset.
+- Assessment: This is a threshold match and does not independently confirm a real brute-force incident.
+
+#### Injected Test Dataset
+- Dataset: `attack_logs.txt` containing the original entries and additional synthetic test entries.
+- Failed attempts: 10.
+- Unique source IPs: 5.
+- Time window: 90 seconds.
+- Result: The detection condition was manually validated.
+- Assessment: The injected test satisfies the DR-002 threshold.
+
+#### Validation Limitation
+The detection condition was manually verified using PowerShell. No automated Python detection alert was generated because a separate detection script has not yet been implemented.
 
 ### DR-003: Repeated Failures Followed by HTTP 200 Response
 
 - **Detection Rule:** At least 5 failed login attempts from the same IP address followed by an HTTP 200 response within 10 minutes.
-- **MITRE ATT&CK ID:** T1110.001
-- **Technique:** Password Guessing (suspicious behavior context)
-- **Explanation:** Repeated failed attempts followed by an HTTP 200 response may indicate suspicious login activity. Further investigation is required to determine whether authentication was successful.
+- **MITRE ATT&CK ID:** T1110
+- **Technique:** Brute Force
+- **Explanation:** Repeated failed authentication attempts may indicate brute-force behavior. An HTTP 200 response afterward is a possible success indicator, but does not independently confirm valid account usage.
 - **Business Impact:** Helps identify potentially suspicious access to the firm's document portal.
 
 ## Important Log Limitations

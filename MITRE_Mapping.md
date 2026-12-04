@@ -47,6 +47,25 @@ The detection condition was manually verified using PowerShell. No automated Pyt
 - **Technique:** Brute Force
 - **Explanation:** Repeated failed authentication attempts may indicate brute-force behavior. An HTTP 200 response afterward is a possible success indicator, but does not independently confirm valid account usage.
 - **Business Impact:** Helps identify potentially suspicious access to the firm's document portal.
+## DR-003 Testing and Validation Results
+
+### Baseline Dataset Test
+- Dataset: Original `access_logs.txt` containing 500 synthetic log entries.
+- Result: 13 matching records were identified.
+- Condition: At least 5 failed attempts from the same IP followed by HTTP 200 within 10 minutes.
+- Assessment: The baseline dataset contains multiple threshold matches. These do not independently confirm successful unauthorized access.
+
+### Injected Test Dataset
+- Dataset: Separate `dr003_test_logs.txt` containing 6 synthetic log entries.
+- Test IP: `198.51.100.77`
+- Failed attempts: 5 (HTTP 401 and 403).
+- HTTP 200 responses: 1.
+- Time window: 49 seconds.
+- Result: MATCH.
+- Assessment: The injected test satisfies the DR-003 detection condition.
+
+### Validation Limitation
+The detection condition was manually verified using PowerShell. No automated Python detection alert was generated because a separate detection script has not yet been implemented. HTTP 200 is treated only as a possible success indicator.
 
 ## Important Log Limitations
 

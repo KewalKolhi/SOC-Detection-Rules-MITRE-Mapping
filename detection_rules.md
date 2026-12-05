@@ -27,6 +27,7 @@
 **Business Importance:** Helps the law firm's security team identify suspicious login activity involving multiple sources that may threaten the document portal.
 
 ## DR-003: Repeated Failures Followed by HTTP 200 Response
+**MITRE ATT&CK ID:** T1078 – Valid Accounts
 
 **Trigger Condition:** At least 5 failed login attempts from the same IP address, followed by an HTTP 200 response from that IP within the same 10-minute observation window.
 

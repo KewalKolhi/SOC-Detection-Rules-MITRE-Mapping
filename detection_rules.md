@@ -28,8 +28,6 @@
 
 ## DR-003: Repeated Failures Followed by HTTP 200 Response
 
-## DR-003: Repeated Failures Followed by HTTP 200 Response
-
 **Trigger Condition:** At least 5 failed login attempts from the same IP address, followed by an HTTP 200 response from that IP within the same 10-minute observation window.
 
 **MITRE ATT&CK ID:** T1078 – Valid Accounts
@@ -37,7 +35,6 @@
 **Explanation:** Identifies a login sequence where repeated failures are followed by an HTTP 200 response. This may indicate suspicious activity, but further investigation is required to determine whether authentication was successful.
 
 **Business Importance:** Helps identify potentially suspicious access to the firm's document portal and supports investigation of possible unauthorized access.
-
 
 ## Limitations
 

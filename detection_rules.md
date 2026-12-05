@@ -1,3 +1,4 @@
+
 # SOC Detection Rules
 
 **Project:** SOC Log Analysis and Incident Detection Pipeline  
@@ -27,9 +28,9 @@
 
 ## DR-003: Repeated Failures Followed by HTTP 200 Response
 
-**Trigger Condition:** At least 5 failed login attempts from the same IP address followed by an HTTP 200 response within 10 minutes.
+**Trigger Condition:** At least 5 failed login attempts from the same IP address, followed by an HTTP 200 response from that IP within the same 10-minute observation window.
 
-**MITRE ATT&CK ID:** T1110.001 – Password Guessing (suspicious behavior context)
+**MITRE ATT&CK ID:** T1078 – Valid Accounts
 
 **Explanation:** Identifies a login sequence where repeated failures are followed by an HTTP 200 response. This may indicate suspicious activity, but further investigation is required to determine whether authentication was successful.
 
@@ -44,4 +45,3 @@
 - These are proposed detection rules and their thresholds are not official MITRE ATT&CK thresholds.
 - Alerts require investigation and do not automatically confirm an attack.
 - Multiple source IP addresses alone do not confirm a distributed brute-force attack.
-
